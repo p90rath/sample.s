@@ -157,18 +157,29 @@ section {
 }
 
 .home-img img {
-    width: 35vh;
-    border-radius: 100%;
-    box-shadow: 0 0 2rem var(--main-color);
+    /* Square dimensions zaroori hain perfect circle ke liye */
+    width: 400px; 
+    height: 400px;
     
-}
-.home-img img:hover {
-    box-shadow: 0 0 5px rgb(212, 38, 111),
-    0 0 25px rgb(255, 0, 242),0 0 100px rgb(255, 0, 242),
-    0 0 200px rgb(252, 27, 166);
-    transition: 0.5s ease;
+    /* Image ko bina stretch kiye fit karne ke liye */
+    object-fit: cover;
+    
+    /* Perfect Circle */
+    border-radius: 50%;
+    
+    /* Styling aur Shadows */
+    border: 4px solid var(--main-color); /* Optional: ek border se look clean aata hai */
+    box-shadow: 0 0 2rem var(--main-color);
+    transition: 0.5s ease; /* Transition yahan rakho taaki hover smooth lage */
 }
 
+.home-img img:hover {
+    box-shadow: 0 0 5px rgb(212, 38, 111),
+                0 0 25px rgb(255, 0, 242),
+                0 0 100px rgb(255, 0, 242),
+                0 0 200px rgb(252, 27, 166);
+    transform: scale(1.02); /* Thoda sa zoom effect (optional) */
+}
 @keyframes slideRight {
     0% {
         transform: translateX(-100px);
@@ -272,17 +283,33 @@ section {
 
 /* Image Container Formatting */
 .about-img {
-    flex: 1; /* Takes up proportional space on the left */
+    flex: 1;
     display: flex;
     justify-content: center;
+    align-items: center; /* Image ko vertically bhi center rakhega */
 }
 
 .about-img img {
-    width: 35vh;
-    max-width: 450px; /* Prevents the image from becoming overwhelmingly large */
-    border-radius: 50%; /* Maintains the circular shape */
-    box-shadow: 0 0 3rem var(--main-color); /* Retains the purple neon glow from your screenshot */
-    object-fit: cover;
+    /* Responsive Square Size */
+    width: 35vw; 
+    height: 35vw; /* Dono units same rakho (vw ya px) taaki aspect ratio square rahe */
+    
+    /* Constraint taaki screen badi hone par image hadd se zyada na faile */
+    max-width: 400px;
+    max-height: 400px; 
+    
+    border-radius: 50%; /* Perfect Circle */
+    object-fit: cover; /* Image pichkegi nahi, bas frame mein fit ho jayegi */
+    
+    border: 4px solid var(--main-color); /* Neon glow ko base dene ke liye */
+    box-shadow: 0 0 3rem var(--main-color);
+    
+    transition: 0.5s ease;
+}
+
+.about-img img:hover {
+    transform: scale(1.05); /* Hover par thoda smooth effect */
+    box-shadow: 0 0 5rem var(--main-color);
 }
 
 /* Text Content Formatting */
@@ -764,5 +791,16 @@ section {
     .about img {
         width: 70vw;
         margin-top: 4rem;
+
+  #role{
+    color: #b74b4b;
+    display: inline-block;
+    transition: all 0.4s ease;
+}
+
+#role.fade{
+    opacity: 0;
+    transform: translateY(-10px);
+}
     }
 }
