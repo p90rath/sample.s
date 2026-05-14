@@ -102,8 +102,8 @@ section {
 }
 .btn-box:hover {
     box-shadow: 0 0 5px rgb(216, 17, 173),
-    0 0 25px cyan,0 0 100px cyan,
-    0 0 120px cyan;
+    0 0 25px rgb(218, 17, 127),0 0 100px rgb(163, 34, 131),
+    0 0 120px rgb(187, 38, 125);
 }
 .btn {
     display: inline-block;
@@ -174,10 +174,10 @@ section {
 }
 
 .home-img img:hover {
-    box-shadow: 0 0 5px rgb(212, 38, 111),
+    box-shadow: 0 0 5px rgb(236, 9, 123),
                 0 0 25px rgb(255, 0, 242),
-                0 0 100px rgb(255, 0, 242),
-                0 0 200px rgb(252, 27, 166);
+                0 0 25px rgb(255, 0, 242),
+                0 0 50px rgb(252, 27, 166);
     transform: scale(1.02); /* Thoda sa zoom effect (optional) */
 }
 @keyframes slideRight {
